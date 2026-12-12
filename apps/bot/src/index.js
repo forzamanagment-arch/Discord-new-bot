@@ -110,8 +110,8 @@ client.on(Events.InteractionCreate, async interaction => {
 
     if (interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
       await interaction.reply({
-        content: 'Не удалось обработать действие. Проверьте логи бота.',
-        ephemeral: true,
+        ...createV2Message('## Ошибка обработки\\nНе удалось выполнить действие. Проверьте логи бота.', 0xed4245),
+        flags: MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral,
       }).catch(console.error);
     }
   }
