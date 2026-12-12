@@ -1,10 +1,10 @@
 {
-  "name": "discord-lg-bot",
+  "name": "discord-v2-bot",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["apps/dashboard", "apps/bot"],
+  "workspaces": ["apps/bot"],
   "scripts": {
-    "build:dashboard": "npm run build --workspace @discord-lg/dashboard",
+    "start": "npm run start --workspace @discord-lg/bot",
     "start:bot": "npm run start --workspace @discord-lg/bot"
   }
 }
