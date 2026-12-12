@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { DiscordSDK } from '@discord/embedded-app-sdk';
+
+const DISCORD_CLIENT_ID = '1581331833818190036';
 
 const sections = [
   ['overview', 'Overview', '⌂'],
@@ -14,9 +17,32 @@ function Card({ title, value, note }) {
 
 export default function App() {
   const [active, setActive] = useState('overview');
+  const [discordStatus, setDiscordStatus] = useState('checking');
+
+  useEffect(() => {
+    // Discord adds frame_id when it opens an Activity. Keep normal browser preview usable.
+    if (!new URLSearchParams(window.location.search).has('frame_id')) {
+      setDiscordStatus('browser');
+      return;
+    }
+
+    let mounted = true;
+    const discordSdk = new DiscordSDK(DISCORD_CLIENT_ID);
+
+    discordSdk.ready()
+      .then(() => {
+        if (mounted) setDiscordStatus('connected');
+      })
+      .catch((error) => {
+        console.error('Discord Embedded App SDK failed:', error);
+        if (mounted) setDiscordStatus('error');
+      });
+
+    return () => { mounted = false; };
+  }, []);
   const current = sections.find(([id]) => id === active);
   return <main className="shell">
-    <header className="topbar"><div className="brand"><span className="mark">◈</span><div><b>MODERATION</b><small>CONTROL CENTER</small></div></div><span className="server">● Demo server</span></header>
+    <header className="topbar"><div className="brand"><span className="mark">◈</span><div><b>MODERATION</b><small>CONTROL CENTER</small></div></div><span className="server">{discordStatus === 'connected' ? '● Discord connected' : discordStatus === 'checking' ? '● Connecting…' : discordStatus === 'error' ? '● Connection error' : '● Open inside Discord'}</span></header>
     <div className="layout">
       <nav className="glass sidebar"><div className="server-name"><b>Discord server</b><small>Community workspace</small></div><label>WORKSPACE</label>{sections.map(([id,name,icon])=><button key={id} className={active===id?'active':''} onClick={()=>setActive(id)}><span>{icon}</span>{name}</button>)}</nav>
       <section className="content"><div className="heading"><div><small>CONTROL CENTER / {current[1].toUpperCase()}</small><h1>{current[1]}</h1><p>Manage your community from one place.</p></div></div>
