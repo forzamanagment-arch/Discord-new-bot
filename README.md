@@ -1,23 +1,26 @@
-# Discord LG Bot
+# Discord V2 Bot
 
-A Discord moderation bot with a React dashboard UI.
+A minimal Discord bot built with discord.js and Discord Components V2.
 
-## Dashboard
+## Commands
 
-The dashboard is built with Vite and React. GitHub Actions publishes it to GitHub Pages on every push to `main`.
+- `/ping` — checks whether the bot is responding.
+- `/panel` — posts a Components V2 panel with a working status button.
 
-After the first successful workflow, enable GitHub Pages in repository settings if prompted and select **GitHub Actions** as the build source.
+## Setup
 
-Expected dashboard URL:
-`https://forzamanagment-arch.github.io/Discord-new-bot/`
+1. Install Node.js 20 or newer.
+2. Run `npm install`.
+3. Copy `apps/bot/.env.example` to `apps/bot/.env`.
+4. Set `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` in that file.
+5. Run `npm start`.
 
-## Local development
+Keep the bot token private. Never commit `.env` or share the token in chat.
 
-```sh
-npm install
-npm run build:dashboard
-```
+## Runtime
 
-## Bot
+This version uses the Discord Gateway. The bot must stay running on a computer or hosting service to respond to interactions. It does not need a website, Discord Activity, or GitHub Pages.
 
-Copy `apps/bot/.env.example` to `.env` and provide `DISCORD_TOKEN` and `DISCORD_CLIENT_ID`. Never commit credentials.
+## Components V2
+
+Messages use Discord's native Components V2 layout with a container, text display, and button. This is Discord's own message UI, not a custom web page.
